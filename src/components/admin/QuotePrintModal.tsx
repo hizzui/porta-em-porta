@@ -23,6 +23,19 @@ export function QuotePrintModal({ quote, settings, onClose }: QuotePrintModalPro
     year: 'numeric',
   });
 
+  const handlePrint = () => {
+    const previousTitle = document.title;
+    const cleanCustomer = quote.customerName
+      .trim()
+      .replace(/[^a-zA-Z0-9À-ÿ\s-]/g, '')
+      .replace(/\s+/g, '-');
+    document.title = `${quote.code}-PORTA-EM-PORTA${cleanCustomer ? `-${cleanCustomer}` : ''}`;
+    window.print();
+    setTimeout(() => {
+      document.title = previousTitle;
+    }, 500);
+  };
+
   return (
     <div
       role="dialog"
@@ -44,7 +57,7 @@ export function QuotePrintModal({ quote, settings, onClose }: QuotePrintModalPro
           <div className="flex items-center gap-2">
             <button
               type="button"
-              onClick={() => window.print()}
+              onClick={handlePrint}
               className="inline-flex min-h-9 items-center gap-2 rounded-lg bg-amber-500 px-4 py-2 text-xs font-bold text-neutral-950 hover:bg-amber-400"
             >
               <Printer className="h-4 w-4" />
@@ -65,17 +78,23 @@ export function QuotePrintModal({ quote, settings, onClose }: QuotePrintModalPro
         <div className="flex-1 overflow-y-auto bg-stone-100 p-4 sm:p-8">
           <div
             id="printable-quote-sheet"
+            style={{ WebkitPrintColorAdjust: 'exact', printColorAdjust: 'exact' }}
             className="mx-auto max-w-3xl rounded-xl border border-stone-200 bg-white p-6 text-neutral-900 shadow-sm sm:p-10"
           >
             {/* Header da Folha */}
-            <div className="flex flex-wrap items-start justify-between gap-4 border-b-2 border-neutral-950 pb-6">
+            <div
+              style={{ borderBottom: '2px solid #0a0a0a' }}
+              className="flex flex-wrap items-start justify-between gap-4 pb-6"
+            >
               <div>
-                <div className="inline-flex items-center gap-1 font-display text-2xl font-bold tracking-wider text-neutral-950">
+                <div className="inline-flex items-center gap-1.5 font-display text-2xl font-bold tracking-wider text-neutral-950">
                   <span>PORTA</span>
-                  <span className="text-amber-600">EM</span>
+                  <span style={{ color: '#d97706' }} className="text-amber-600">
+                    EM
+                  </span>
                   <span>PORTA</span>
                 </div>
-                <p className="mt-1 text-xs font-semibold text-amber-700">
+                <p style={{ color: '#b45309' }} className="mt-1 text-xs font-semibold text-amber-700">
                   Qualidade, Design e Confiança!
                 </p>
                 <div className="mt-2.5 space-y-0.5 text-xs text-neutral-600">
@@ -106,7 +125,10 @@ export function QuotePrintModal({ quote, settings, onClose }: QuotePrintModalPro
             </div>
 
             {/* Dados do Cliente */}
-            <div className="mt-6 grid grid-cols-1 gap-4 rounded-lg border border-stone-200 bg-[#FAFAFA] p-4 text-xs sm:grid-cols-3">
+            <div
+              style={{ backgroundColor: '#FAFAFA', border: '1px solid #e7e5e4' }}
+              className="mt-6 grid grid-cols-3 gap-4 rounded-lg p-4 text-xs"
+            >
               <div>
                 <p className="font-semibold uppercase tracking-wider text-neutral-500">Cliente</p>
                 <p className="mt-1 text-sm font-semibold text-neutral-950">{quote.customerName}</p>
@@ -129,7 +151,10 @@ export function QuotePrintModal({ quote, settings, onClose }: QuotePrintModalPro
             <div className="mt-6 overflow-x-auto">
               <table className="w-full border-collapse text-left text-xs">
                 <thead>
-                  <tr className="border-b border-neutral-300 text-[11px] font-semibold uppercase tracking-wider text-neutral-600">
+                  <tr
+                    style={{ borderBottom: '1px solid #d4d4d4' }}
+                    className="text-[11px] font-semibold uppercase tracking-wider text-neutral-600"
+                  >
                     <th className="py-2.5 pr-3">Item / Especificações</th>
                     <th className="py-2.5 px-2">Medida / Lado</th>
                     <th className="py-2.5 px-2 text-right">Qtd</th>
@@ -137,9 +162,12 @@ export function QuotePrintModal({ quote, settings, onClose }: QuotePrintModalPro
                     <th className="py-2.5 pl-2 text-right">Subtotal</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-stone-200">
+                <tbody>
                   {quote.items.map((item, idx) => (
-                    <tr key={`${item.sku}-${idx}`}>
+                    <tr
+                      key={`${item.sku}-${idx}`}
+                      style={{ borderBottom: '1px solid #e7e5e4' }}
+                    >
                       <td className="py-3 pr-3 align-top">
                         <p className="font-semibold text-neutral-950">{item.name}</p>
                         <p className="font-mono text-[10px] text-neutral-500">SKU: {item.sku}</p>
@@ -171,10 +199,16 @@ export function QuotePrintModal({ quote, settings, onClose }: QuotePrintModalPro
             </div>
 
             {/* Observações + Totais */}
-            <div className="mt-6 grid grid-cols-1 gap-6 border-t border-stone-200 pt-5 sm:grid-cols-12">
-              <div className="sm:col-span-7 space-y-3 text-xs">
+            <div
+              style={{ borderTop: '1px solid #e7e5e4' }}
+              className="mt-6 grid grid-cols-12 gap-6 pt-5"
+            >
+              <div className="col-span-7 space-y-3 text-xs">
                 {quote.technicalNotes && (
-                  <div className="rounded-lg border border-stone-200 bg-[#FAFAFA] p-3">
+                  <div
+                    style={{ backgroundColor: '#FAFAFA', border: '1px solid #e7e5e4' }}
+                    className="rounded-lg p-3"
+                  >
                     <p className="font-semibold text-neutral-900">Observações Técnicas da Obra:</p>
                     <p className="mt-1 leading-relaxed text-neutral-700">{quote.technicalNotes}</p>
                   </div>
@@ -191,8 +225,11 @@ export function QuotePrintModal({ quote, settings, onClose }: QuotePrintModalPro
                 </div>
               </div>
 
-              <div className="sm:col-span-5">
-                <div className="space-y-2 rounded-lg border border-stone-200 bg-[#FAFAFA] p-4 text-xs">
+              <div className="col-span-5">
+                <div
+                  style={{ backgroundColor: '#FAFAFA', border: '1px solid #e7e5e4' }}
+                  className="space-y-2 rounded-lg p-4 text-xs"
+                >
                   <div className="flex justify-between">
                     <span className="text-neutral-600">Subtotal dos Itens</span>
                     <span className="font-mono font-semibold tabular-nums">
@@ -208,14 +245,17 @@ export function QuotePrintModal({ quote, settings, onClose }: QuotePrintModalPro
                     </div>
                   )}
                   {quote.discount > 0 && (
-                    <div className="flex justify-between text-emerald-700">
+                    <div style={{ color: '#047857' }} className="flex justify-between">
                       <span>Desconto Comercial</span>
                       <span className="font-mono font-semibold tabular-nums">
                         - {formatBRL(quote.discount)}
                       </span>
                     </div>
                   )}
-                  <div className="flex justify-between border-t border-stone-300 pt-2.5 text-sm font-bold text-neutral-950">
+                  <div
+                    style={{ borderTop: '1px solid #d6d3d1' }}
+                    className="flex justify-between pt-2.5 text-sm font-bold text-neutral-950"
+                  >
                     <span>Total Final</span>
                     <span className="font-mono tabular-nums">{formatBRL(grandTotal)}</span>
                   </div>
@@ -226,12 +266,12 @@ export function QuotePrintModal({ quote, settings, onClose }: QuotePrintModalPro
             {/* Assinaturas */}
             <div className="mt-10 grid grid-cols-2 gap-8 pt-6 text-center text-xs text-neutral-600">
               <div>
-                <div className="border-b border-neutral-400 pb-6" />
+                <div style={{ borderBottom: '1px solid #a3a3a3' }} className="pb-6" />
                 <p className="mt-2 font-semibold text-neutral-900">PORTA EM PORTA</p>
                 <p>Consultor Responsável · {quote.attendantPhone}</p>
               </div>
               <div>
-                <div className="border-b border-neutral-400 pb-6" />
+                <div style={{ borderBottom: '1px solid #a3a3a3' }} className="pb-6" />
                 <p className="mt-2 font-semibold text-neutral-900">{quote.customerName}</p>
                 <p>De acordo com medidas, especificações e valores</p>
               </div>
