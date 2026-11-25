@@ -13,9 +13,31 @@ interface RouterContextValue extends RouteState {
 
 const RouterContext = createContext<RouterContextValue | null>(null);
 
+function getBasePrefix(): string {
+  const base = (import.meta.env.BASE_URL || '/').replace(/\/+$/, '');
+  return base === '/' ? '' : base;
+}
+
+function stripBase(pathname: string): string {
+  const base = getBasePrefix();
+  if (base && (pathname === base || pathname.startsWith(`${base}/`))) {
+    const rest = pathname.slice(base.length);
+    return rest.startsWith('/') ? rest : `/${rest}`;
+  }
+  return pathname || '/';
+}
+
+function withBase(pathname: string): string {
+  const base = getBasePrefix();
+  const clean = pathname.startsWith('/') ? pathname : `/${pathname}`;
+  if (!base) return clean;
+  if (clean === '/') return `${base}/`;
+  return `${base}${clean}`;
+}
+
 function parseLocation(): RouteState {
   return {
-    pathname: window.location.pathname || '/',
+    pathname: stripBase(window.location.pathname || '/'),
     search: window.location.search || '',
     hash: window.location.hash || '',
   };
@@ -34,10 +56,12 @@ export function RouterProvider({ children }: { children: React.ReactNode }) {
 
   const navigate = useCallback((to: string) => {
     const url = new URL(to, window.location.origin);
-    const nextUrl = `${url.pathname}${url.search}${url.hash}`;
+    const appPathname = stripBase(url.pathname);
+    const browserPathname = withBase(appPathname);
+    const nextUrl = `${browserPathname}${url.search}${url.hash}`;
     window.history.pushState({}, '', nextUrl);
     const nextState: RouteState = {
-      pathname: url.pathname,
+      pathname: appPathname,
       search: url.search,
       hash: url.hash,
     };
