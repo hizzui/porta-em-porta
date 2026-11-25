@@ -218,6 +218,14 @@ export function DoorConfigurator({
               <span>{CATEGORY_LABELS[product.category]}</span>
               <span aria-hidden="true"> · </span>
               <span className="font-mono">{product.sku}</span>
+              {'stockQuantity' in product && (product as { stockQuantity: number }).stockQuantity <= 0 && (
+                <>
+                  <span aria-hidden="true"> · </span>
+                  <span className="rounded bg-amber-500/15 px-2 py-0.5 text-[11px] font-bold text-amber-800">
+                    Sob Encomenda · Consultar Prazo
+                  </span>
+                </>
+              )}
             </p>
             <h1 className="mt-1.5 font-display text-2xl font-semibold tracking-tight text-neutral-950 sm:text-3xl text-balance">
               {product.name}

@@ -26,6 +26,7 @@ export function ProductCard({ product, onConfigureClick }: ProductCardProps) {
   const activeAttendant =
     settings.attendants[selectedAttendantIndex] ?? settings.attendants[0];
   const promoBadge = 'promoBadge' in product ? product.promoBadge : undefined;
+  const isOutOfStock = 'stockQuantity' in product && product.stockQuantity <= 0;
 
   const handleOpenPage = (e: React.MouseEvent) => {
     e.preventDefault();
@@ -74,7 +75,7 @@ export function ProductCard({ product, onConfigureClick }: ProductCardProps) {
         <a
           href={`/produto/${product.slug}`}
           onClick={handleOpenPage}
-          className="block aspect-4/3 overflow-hidden bg-stone-100"
+          className="relative block aspect-4/3 overflow-hidden bg-stone-100"
         >
           <ResilientImage
             src={product.images[0]}
@@ -82,6 +83,11 @@ export function ProductCard({ product, onConfigureClick }: ProductCardProps) {
             fallbackTitle={product.name}
             className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-103"
           />
+          {isOutOfStock && (
+            <span className="absolute left-3 top-3 rounded-md border border-amber-500/40 bg-[#111111]/90 px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider text-amber-400 shadow-sm backdrop-blur-xs">
+              Sob Encomenda · Consultar Prazo
+            </span>
+          )}
         </a>
 
         <div className="p-4 pb-0">
@@ -91,11 +97,18 @@ export function ProductCard({ product, onConfigureClick }: ProductCardProps) {
             </span>
             <span aria-hidden="true"> · </span>
             <span>{CATEGORY_LABELS[product.category]}</span>
-            {promoBadge && (
+            {isOutOfStock ? (
               <>
                 <span aria-hidden="true"> · </span>
-                <span className="font-semibold text-emerald-700">{promoBadge}</span>
+                <span className="font-semibold text-amber-700">Sob Encomenda</span>
               </>
+            ) : (
+              promoBadge && (
+                <>
+                  <span aria-hidden="true"> · </span>
+                  <span className="font-semibold text-emerald-700">{promoBadge}</span>
+                </>
+              )
             )}
           </p>
 
