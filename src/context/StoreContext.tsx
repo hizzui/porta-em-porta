@@ -165,6 +165,9 @@ export function buildInitialSettings(): StoreSettings {
       'Garantia de 1 ano contra defeitos de fabricação em ferragens/fechaduras digitais e 90 dias nos serviços de instalação.',
     paymentTerms:
       'Pagamento facilitado via PIX (5% de desconto à vista) ou cartão de crédito em até 10x. Orçamento válido por 7 dias úteis.',
+    googleBusinessUrl: '',
+    googleRatingScore: '5.0',
+    googleReviewsCount: 62,
     adminEmail: 'admin@portaemporta.com.br',
     adminPassword: '',
   };
@@ -398,6 +401,9 @@ function rowToSettings(row: Record<string, unknown>, fallback: StoreSettings): S
     email: String(row.email || fallback.email),
     warrantyTerms: String(row.warranty_terms || fallback.warrantyTerms),
     paymentTerms: String(row.payment_terms || fallback.paymentTerms),
+    googleBusinessUrl: String(row.google_business_url ?? fallback.googleBusinessUrl ?? ''),
+    googleRatingScore: String(row.google_rating_score || fallback.googleRatingScore || '5.0'),
+    googleReviewsCount: Number(row.google_reviews_count ?? fallback.googleReviewsCount ?? 62),
     adminEmail: String(row.admin_email || fallback.adminEmail),
     adminPassword: '',
   };
@@ -1099,6 +1105,9 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
             email: next.email,
             warranty_terms: next.warrantyTerms,
             payment_terms: next.paymentTerms,
+            google_business_url: next.googleBusinessUrl ?? '',
+            google_rating_score: next.googleRatingScore ?? '5.0',
+            google_reviews_count: next.googleReviewsCount ?? 62,
             admin_email: next.adminEmail,
             updated_at: new Date().toISOString(),
           },

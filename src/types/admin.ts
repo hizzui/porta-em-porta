@@ -167,6 +167,9 @@ export interface StoreSettings {
   email: string;
   warrantyTerms: string;
   paymentTerms: string;
+  googleBusinessUrl?: string;
+  googleRatingScore?: string;
+  googleReviewsCount?: number;
   adminEmail: string;
   adminPassword: string;
 }

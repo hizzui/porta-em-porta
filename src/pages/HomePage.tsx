@@ -8,6 +8,7 @@ import {
   ShieldCheck,
 } from 'lucide-react';
 import { ProductCard } from '../components/catalog/ProductCard';
+import { GoogleReviewsAndLocationSection } from '../components/contato/GoogleReviewsAndLocationSection';
 import { ProductConfigModal } from '../components/pdp/ProductConfigModal';
 import { ResilientImage } from '../components/ui/ResilientImage';
 import { useRouter } from '../context/RouterContext';
@@ -260,6 +261,9 @@ export function HomePage() {
           </div>
         </div>
       </section>
+
+      {/* 4. AVALIAÇÕES DO GOOGLE + MAPA DE LOCALIZAÇÃO EM MANAUS */}
+      <GoogleReviewsAndLocationSection />
 
       {/* Modal Interativo de Configuração Rápida */}
       <ProductConfigModal product={modalProduct} onClose={() => setModalProduct(null)} />
