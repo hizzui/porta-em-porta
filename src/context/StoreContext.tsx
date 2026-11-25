@@ -56,7 +56,7 @@ export function buildInitialProducts(): AdminProduct[] {
   };
 
   return PRODUCTS_MOCK.map((p) => {
-    const seed = stockSeeds[p.id] ?? { qty: 10, min: 3, quotes: 5 };
+    const seed = stockSeeds[p.id] ?? { qty: 10, min: 3, quotes: 0 };
     return {
       ...p,
       isActive: true,
@@ -87,273 +87,21 @@ export function buildInitialProducts(): AdminProduct[] {
         p.saleMode === 'KIT'
           ? ['Folha da Porta', 'Batente/Marco', 'Guarnição/Alizar', 'Dobradiças', 'Fechadura']
           : [],
-      quoteCount: seed.quotes,
+      quoteCount: 0,
     };
   });
 }
 
 export function buildInitialQuotes(): AdminQuote[] {
-  const now = Date.now();
-  const day = 86_400_000;
-  return [
-    {
-      id: 'qt-1001',
-      code: 'ORC-2401',
-      createdAt: new Date(now - 2 * 3600 * 1000).toISOString(),
-      source: 'SITE',
-      status: 'NOVO',
-      customerName: 'Ricardo Mendes',
-      customerPhone: '(92) 98124-7780',
-      customerNeighborhood: 'Adrianópolis — Manaus',
-      attendantPhone: STORE_CONFIG.attendants[0].formattedPhone,
-      items: [
-        {
-          productId: 'prod-pivot-freijo-01',
-          sku: 'PEP-PIV-120',
-          name: 'Porta Pivotante Maciça Ripada Madeira Freijó',
-          quantity: 1,
-          unitPrice: 5470,
-          measure: '120 × 220 cm',
-          openingSide: 'Pivô à Direita',
-          specsSummary: 'Batente 15 cm · Guarnição 10 cm · Fechadura Digital + Puxador 80 cm',
-        },
-      ],
-      technicalNotes: 'Hall de entrada coberto. Cliente pediu visita para conferir vão antes de produzir.',
-      discount: 200,
-      deliveryFee: 180,
-    },
-    {
-      id: 'qt-1002',
-      code: 'ORC-2402',
-      createdAt: new Date(now - 5 * 3600 * 1000).toISOString(),
-      source: 'SITE',
-      status: 'AGUARDANDO_MEDICAO',
-      customerName: 'Arq. Fernanda Costa',
-      customerPhone: '(92) 99210-3341',
-      customerNeighborhood: 'Ponta Negra — Manaus',
-      attendantPhone: STORE_CONFIG.attendants[1].formattedPhone,
-      items: [
-        {
-          productId: 'prod-kit-tauari-03',
-          sku: 'PEP-KIT-210',
-          name: 'Kit Porta Pronta Madeira Tauari Interna & Entrada',
-          quantity: 4,
-          unitPrice: 1434.9,
-          measure: '80 × 210 cm',
-          openingSide: 'Direita (Abre p/ Dentro)',
-          specsSummary: 'Laca Branca UV · Batente 14 cm · Guarnição 2 lados · Inox',
-        },
-        {
-          productId: 'prod-fechadura-digital-04',
-          sku: 'PEP-DIG-700',
-          name: 'Fechadura Digital Biométrica c/ Senha, Tag & App Wi-Fi',
-          quantity: 1,
-          unitPrice: 1079,
-          measure: 'Padrão',
-          openingSide: 'Ambidestro',
-          specsSummary: 'Modelo Embutir + Instalação Profissional Inclusa',
-        },
-      ],
-      technicalNotes: 'Parede em drywall em 2 quartos. Confirmar batente regulável de 12cm.',
-      discount: 350,
-      deliveryFee: 0,
-    },
-    {
-      id: 'qt-1003',
-      code: 'ORC-2403',
-      createdAt: new Date(now - 1 * day).toISOString(),
-      source: 'BALCAO',
-      status: 'NEGOCIANDO',
-      customerName: 'Carlos Eduardo Lima',
-      customerPhone: '(92) 99345-8812',
-      customerNeighborhood: 'Parque 10 — Manaus',
-      attendantPhone: STORE_CONFIG.attendants[0].formattedPhone,
-      items: [
-        {
-          productId: 'prod-kit-correr-02',
-          sku: 'PEP-COR-090',
-          name: 'Kit Porta de Correr Madeira Tauari c/ Trilho Aparente',
-          quantity: 2,
-          unitPrice: 2260,
-          measure: '80 × 210 cm',
-          openingSide: 'Direita',
-          specsSummary: 'Tauari Natural + Trilho Preto · Puxador Tubular + Bico de Papagaio',
-        },
-      ],
-      technicalNotes: 'Solicitou parcelamento em 6x no cartão ou 5% de desconto no PIX.',
-      discount: 150,
-      deliveryFee: 120,
-    },
-    {
-      id: 'qt-1004',
-      code: 'ORC-2398',
-      createdAt: new Date(now - 3 * day).toISOString(),
-      source: 'SITE',
-      status: 'VENDA_FECHADA',
-      customerName: 'Juliana Siqueira',
-      customerPhone: '(92) 98412-0091',
-      customerNeighborhood: 'Vieiralves — Manaus',
-      attendantPhone: STORE_CONFIG.attendants[1].formattedPhone,
-      items: [
-        {
-          productId: 'prod-fechadura-digital-04',
-          sku: 'PEP-DIG-700',
-          name: 'Fechadura Digital Biométrica c/ Senha, Tag & App Wi-Fi',
-          quantity: 2,
-          unitPrice: 799,
-          measure: 'Padrão',
-          openingSide: 'Ambidestro',
-          specsSummary: 'Modelo Embutir c/ Maçaneta (Preto Fosco)',
-        },
-        {
-          productId: 'prod-servico-instalacao-06',
-          sku: 'PEP-SRV-INST',
-          name: 'Serviço Especializado: Instalação de Fechadura Digital ou Mecânica',
-          quantity: 2,
-          unitPrice: 280,
-          measure: 'Local',
-          openingSide: 'N/A',
-          specsSummary: 'Instalação agendada para sexta-feira manhã',
-        },
-      ],
-      technicalNotes: 'Pago via PIX. Instalação concluída com assinatura da cliente.',
-      discount: 100,
-      deliveryFee: 0,
-    },
-  ];
+  return [];
 }
 
 export function buildInitialStockLog(): StockMovement[] {
-  const now = Date.now();
-  return [
-    {
-      id: 'mov-1',
-      productId: 'prod-fechadura-digital-04',
-      productName: 'Fechadura Digital Biométrica c/ Senha, Tag & App Wi-Fi',
-      productSku: 'PEP-DIG-700',
-      type: 'SAIDA',
-      quantity: 2,
-      previousStock: 4,
-      newStock: 2,
-      reason: 'Venda Fechada #ORC-2398 (Juliana Siqueira)',
-      createdAt: new Date(now - 3600 * 1000 * 6).toISOString(),
-    },
-    {
-      id: 'mov-2',
-      productId: 'prod-kit-tauari-03',
-      productName: 'Kit Porta Pronta Madeira Tauari Interna & Entrada',
-      productSku: 'PEP-KIT-210',
-      type: 'ENTRADA',
-      quantity: 10,
-      previousStock: 8,
-      newStock: 18,
-      reason: 'Recebimento NF-4412 (Fábrica Madeiras Sul)',
-      createdAt: new Date(now - 86_400_000).toISOString(),
-    },
-    {
-      id: 'mov-3',
-      productId: 'prod-batente-avulso-09',
-      productName: 'Jogo de Batente (Caixonete) Regulável Avulso c/ Borracha',
-      productSku: 'PEP-BAT-14',
-      type: 'SAIDA',
-      quantity: 3,
-      previousStock: 3,
-      newStock: 0,
-      reason: 'Retirada Balcão — Obra Condomínio Alphaville',
-      createdAt: new Date(now - 2 * 86_400_000).toISOString(),
-    },
-  ];
-}
-
-function offsetDateIso(daysFromNow: number): string {
-  const d = new Date();
-  d.setDate(d.getDate() + daysFromNow);
-  const y = d.getFullYear();
-  const m = String(d.getMonth() + 1).padStart(2, '0');
-  const day = String(d.getDate()).padStart(2, '0');
-  return `${y}-${m}-${day}`;
+  return [];
 }
 
 export function buildInitialIncomingDeliveries(): IncomingDelivery[] {
-  const now = Date.now();
-  return [
-    {
-      id: 'del-101',
-      code: 'REC-301',
-      productId: 'prod-fechadura-digital-04',
-      productName: 'Fechadura Digital Biométrica c/ Senha, Tag & App Wi-Fi',
-      productSku: 'PEP-DIG-700',
-      supplierName: 'TechLock Distribuidora Oficial',
-      invoiceOrOrderRef: 'PED-8842',
-      expectedQuantity: 12,
-      receivedQuantity: 0,
-      expectedDate: offsetDateIso(1),
-      status: 'EM_TRANSITO',
-      notes: 'Carga despachada via transportadora aérea — conferir modelos de embutir e sobrepor.',
-      createdAt: new Date(now - 2 * 86_400_000).toISOString(),
-    },
-    {
-      id: 'del-102',
-      code: 'REC-302',
-      productId: 'prod-batente-avulso-09',
-      productName: 'Jogo de Batente (Caixonete) Regulável Avulso c/ Borracha',
-      productSku: 'PEP-BAT-14',
-      supplierName: 'Fábrica Madeiras Sul',
-      invoiceOrOrderRef: 'NF-4510',
-      expectedQuantity: 15,
-      receivedQuantity: 0,
-      expectedDate: offsetDateIso(3),
-      status: 'EM_TRANSITO',
-      notes: 'Reposição urgente (item zerado no depósito). 10 un. de 14cm e 5 un. de 18cm.',
-      createdAt: new Date(now - 3 * 86_400_000).toISOString(),
-    },
-    {
-      id: 'del-103',
-      code: 'REC-303',
-      productId: 'prod-folha-avulsa-08',
-      productName: 'Folha de Porta Avulsa Lisa / Frisada (Reposição)',
-      productSku: 'PEP-FOL-080',
-      supplierName: 'Fábrica Madeiras Sul',
-      invoiceOrOrderRef: 'PED-8890',
-      expectedQuantity: 10,
-      receivedQuantity: 0,
-      expectedDate: offsetDateIso(6),
-      status: 'AGENDADO',
-      notes: 'Lote misto de 70cm e 80cm em primer branco e tauari.',
-      createdAt: new Date(now - 86_400_000).toISOString(),
-    },
-    {
-      id: 'del-104',
-      code: 'REC-304',
-      productId: 'prod-pivot-freijo-01',
-      productName: 'Porta Pivotante Maciça Ripada Madeira Freijó',
-      productSku: 'PEP-PIV-120',
-      supplierName: 'Marcenaria Nobre Prime',
-      invoiceOrOrderRef: 'PED-8912',
-      expectedQuantity: 4,
-      receivedQuantity: 0,
-      expectedDate: offsetDateIso(10),
-      status: 'AGENDADO',
-      notes: '2 folhas 100x210cm e 2 folhas 120x220cm com pivô inox 150kg.',
-      createdAt: new Date(now - 12 * 3600 * 1000).toISOString(),
-    },
-    {
-      id: 'del-100',
-      code: 'REC-300',
-      productId: 'prod-kit-tauari-03',
-      productName: 'Kit Porta Pronta Madeira Tauari Interna & Entrada',
-      productSku: 'PEP-KIT-210',
-      supplierName: 'Fábrica Madeiras Sul',
-      invoiceOrOrderRef: 'NF-4412',
-      expectedQuantity: 10,
-      receivedQuantity: 10,
-      expectedDate: offsetDateIso(-1),
-      receivedAt: new Date(now - 86_400_000).toISOString(),
-      status: 'RECEBIDO',
-      notes: 'Conferido completo no recebimento e lançado no estoque.',
-      createdAt: new Date(now - 7 * 86_400_000).toISOString(),
-    },
-  ];
+  return [];
 }
 
 export function buildInitialPromotions(): PromoCampaign[] {
@@ -1072,7 +820,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
             return updated;
           });
         }
-        const nextNum = 305 + prev.length;
+        const nextNum = 101 + prev.length;
         const created: IncomingDelivery = {
           ...payload,
           id: `del-${Date.now()}`,
@@ -1170,7 +918,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
       deliveryFee?: number;
       status?: QuoteStatus;
     }): AdminQuote => {
-      const nextNum = 2404 + quotes.length;
+      const nextNum = 1001 + quotes.length;
       const newQuote: AdminQuote = {
         id: `qt-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
         code: `ORC-${nextNum}`,
