@@ -6,7 +6,7 @@ import { useRouter } from '../context/RouterContext';
 import { STORE_CONFIG } from '../data/storeConfig';
 
 export function ContactPage() {
-  const { navigate } = useRouter();
+  const { navigate, resolveHref } = useRouter();
 
   return (
     <main className="min-h-screen bg-[#FAFAFA] text-neutral-900">
@@ -18,7 +18,7 @@ export function ContactPage() {
             className="mb-4 flex items-center gap-1.5 text-xs text-neutral-400"
           >
             <a
-              href="/"
+              href={resolveHref('/')}
               onClick={(e) => {
                 e.preventDefault();
                 navigate('/');

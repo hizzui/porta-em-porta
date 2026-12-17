@@ -37,7 +37,7 @@ const WIDTH_FILTERS: { value: number; label: string }[] = [
 ];
 
 export function CatalogPage() {
-  const { search, navigate, getSearchParam } = useRouter();
+  const { search, navigate, resolveHref, getSearchParam } = useRouter();
   const { activeProducts } = useStore();
 
   const [showcaseFilter, setShowcaseFilter] = useState<ShowcaseFilterKey>('ALL');
@@ -254,7 +254,7 @@ export function CatalogPage() {
         <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
           <nav className="mb-3 flex items-center gap-1.5 text-xs text-neutral-400">
             <a
-              href="/"
+              href={resolveHref('/')}
               onClick={(e) => {
                 e.preventDefault();
                 navigate('/');

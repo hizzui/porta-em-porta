@@ -43,6 +43,7 @@ export function AdminPage() {
   const { navigate } = useRouter();
   const {
     isAuthenticated,
+    isDemoMode,
     authLoading,
     logout,
     products,
@@ -96,7 +97,14 @@ export function AdminPage() {
           <p className="font-display text-base font-bold tracking-wider text-white">
             PORTA <span className="text-amber-500">EM</span> PORTA
           </p>
-          <p className="text-[11px] font-medium text-neutral-400">Painel do Lojista</p>
+          <p className="text-[11px] font-medium text-neutral-400">
+            Painel do Lojista
+            {isDemoMode && (
+              <span className="ml-1.5 rounded bg-amber-500/20 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-amber-400">
+                DEMO
+              </span>
+            )}
+          </p>
         </div>
         <button
           type="button"

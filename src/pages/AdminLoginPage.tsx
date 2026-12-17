@@ -13,10 +13,10 @@ import { useRouter } from '../context/RouterContext';
 import { useStore } from '../context/StoreContext';
 
 export function AdminLoginPage() {
-  const { navigate } = useRouter();
-  const { isAuthenticated, login, demoLogin, settings } = useStore();
+  const { navigate, resolveHref } = useRouter();
+  const { isAuthenticated, login, demoLogin } = useStore();
 
-  const [email, setEmail] = useState(import.meta.env.DEV ? settings.adminEmail : '');
+  const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const [keepConnected, setKeepConnected] = useState(true);
@@ -61,7 +61,7 @@ export function AdminLoginPage() {
       <div className="w-full max-w-md">
         <div className="mb-6 flex items-center justify-between">
           <a
-            href="/"
+            href={resolveHref('/')}
             onClick={(e) => {
               e.preventDefault();
               navigate('/');
@@ -173,29 +173,21 @@ export function AdminLoginPage() {
                 <span>{submitting ? 'Autenticando...' : 'Entrar no Painel'}</span>
               </button>
 
-              {import.meta.env.DEV && (
-                <button
-                  type="button"
-                  disabled={submitting}
-                  onClick={handleDemoAccess}
-                  className="flex min-h-11 w-full items-center justify-center gap-2 rounded-xl border border-neutral-700 bg-neutral-900 px-4 py-2.5 text-xs font-semibold text-neutral-200 transition-colors hover:border-amber-500/60 hover:text-amber-300 disabled:opacity-60"
-                >
-                  <Sparkles className="h-4 w-4 text-amber-400" />
-                  <span>Acesso Rápido (Ambiente Dev)</span>
-                </button>
-              )}
+              <button
+                type="button"
+                disabled={submitting}
+                onClick={handleDemoAccess}
+                className="flex min-h-11 w-full items-center justify-center gap-2 rounded-xl border border-neutral-700 bg-neutral-900 px-4 py-2.5 text-xs font-semibold text-neutral-200 transition-colors hover:border-amber-500/60 hover:text-amber-300 disabled:opacity-60"
+              >
+                <Sparkles className="h-4 w-4 text-amber-400" />
+                <span>Explorar Painel (Modo Demo)</span>
+              </button>
             </div>
           </form>
 
           <div className="border-t border-neutral-800 bg-[#111111] px-6 py-4 text-center sm:px-8">
-            {import.meta.env.DEV && (
-              <p className="mb-1 text-[11px] leading-relaxed text-neutral-400">
-                Dev: <span className="font-mono text-neutral-200">{settings.adminEmail}</span> · Senha:{' '}
-                <span className="font-mono text-neutral-200">porta123</span>
-              </p>
-            )}
             <p className="text-[11px] text-neutral-500">
-              Acesso único e exclusivo da gestão PORTA EM PORTA (Protegido por Supabase Auth).
+              Acesso exclusivo da gestão PORTA EM PORTA (Supabase Auth) ou visualização em Modo Demo local.
             </p>
           </div>
         </div>

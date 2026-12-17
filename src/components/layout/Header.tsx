@@ -13,7 +13,7 @@ const NAV_LINKS = [
 ];
 
 export function Header() {
-  const { pathname, search, navigate } = useRouter();
+  const { pathname, search, navigate, resolveHref } = useRouter();
   const { getTotalItems, openDrawer } = useQuote();
   const { settings, isAuthenticated } = useStore();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -65,7 +65,7 @@ export function Header() {
             ))}
 
             <a
-              href={adminHref}
+              href={resolveHref(adminHref)}
               onClick={(e) => handleLinkClick(e, adminHref)}
               className="ml-1 inline-flex items-center gap-1 rounded-md border border-neutral-700/80 px-2 py-0.5 text-[11px] font-medium text-neutral-400 transition-colors hover:border-neutral-500 hover:text-neutral-100 whitespace-nowrap shrink-0"
             >
@@ -81,7 +81,7 @@ export function Header() {
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-8 px-4 sm:px-6 lg:px-8">
           {/* Zone 1: Brand Wordmark */}
           <a
-            href="/"
+            href={resolveHref('/')}
             onClick={(e) => handleLinkClick(e, '/')}
             className="font-display text-lg font-bold tracking-wider text-white whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber-500"
           >
@@ -98,7 +98,7 @@ export function Header() {
               return (
                 <a
                   key={link.href}
-                  href={link.href}
+                  href={resolveHref(link.href)}
                   onClick={(e) => handleLinkClick(e, link.href)}
                   className={`py-1 whitespace-nowrap shrink-0 transition-colors duration-150 ${
                     active
@@ -147,7 +147,7 @@ export function Header() {
           >
             <div className="flex flex-col divide-y divide-neutral-800">
               <a
-                href="/"
+                href={resolveHref('/')}
                 onClick={(e) => handleLinkClick(e, '/')}
                 className="py-3 text-sm font-medium text-neutral-200"
               >
@@ -158,7 +158,7 @@ export function Header() {
                 return (
                   <a
                     key={link.href}
-                    href={link.href}
+                    href={resolveHref(link.href)}
                     onClick={(e) => handleLinkClick(e, link.href)}
                     className={`py-3 text-sm font-medium ${
                       active ? 'font-semibold text-amber-400' : 'text-neutral-200'
@@ -169,7 +169,7 @@ export function Header() {
                 );
               })}
               <a
-                href={adminHref}
+                href={resolveHref(adminHref)}
                 onClick={(e) => handleLinkClick(e, adminHref)}
                 className="flex items-center gap-2 py-3 text-xs font-medium text-neutral-400 hover:text-white"
               >

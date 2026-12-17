@@ -4,7 +4,7 @@ import { useStore } from '../../context/StoreContext';
 import { STORE_CONFIG } from '../../data/storeConfig';
 
 export function Footer() {
-  const { navigate } = useRouter();
+  const { navigate, resolveHref } = useRouter();
   const { settings } = useStore();
 
   const handleLink = (e: React.MouseEvent, to: string) => {
@@ -37,7 +37,7 @@ export function Footer() {
             <ul className="mt-3 space-y-2 text-sm">
               <li>
                 <a
-                  href="/catalogo?filtro=PORTA_PIVOTANTE"
+                  href={resolveHref('/catalogo?filtro=PORTA_PIVOTANTE')}
                   onClick={(e) => handleLink(e, '/catalogo?filtro=PORTA_PIVOTANTE')}
                   className="hover:text-amber-400 hover:underline"
                 >
@@ -46,7 +46,7 @@ export function Footer() {
               </li>
               <li>
                 <a
-                  href="/catalogo?filtro=PORTA_CORRER"
+                  href={resolveHref('/catalogo?filtro=PORTA_CORRER')}
                   onClick={(e) => handleLink(e, '/catalogo?filtro=PORTA_CORRER')}
                   className="hover:text-amber-400 hover:underline"
                 >
@@ -55,7 +55,7 @@ export function Footer() {
               </li>
               <li>
                 <a
-                  href="/catalogo?filtro=KIT_MONTADO"
+                  href={resolveHref('/catalogo?filtro=KIT_MONTADO')}
                   onClick={(e) => handleLink(e, '/catalogo?filtro=KIT_MONTADO')}
                   className="hover:text-amber-400 hover:underline"
                 >
@@ -64,7 +64,7 @@ export function Footer() {
               </li>
               <li>
                 <a
-                  href="/catalogo?filtro=FECHADURA_DIGITAL_PUXADOR"
+                  href={resolveHref('/catalogo?filtro=FECHADURA_DIGITAL_PUXADOR')}
                   onClick={(e) => handleLink(e, '/catalogo?filtro=FECHADURA_DIGITAL_PUXADOR')}
                   className="hover:text-amber-400 hover:underline"
                 >
@@ -73,7 +73,7 @@ export function Footer() {
               </li>
               <li>
                 <a
-                  href="/catalogo?filtro=PECA_AVULSA"
+                  href={resolveHref('/catalogo?filtro=PECA_AVULSA')}
                   onClick={(e) => handleLink(e, '/catalogo?filtro=PECA_AVULSA')}
                   className="hover:text-amber-400 hover:underline"
                 >
@@ -133,7 +133,7 @@ export function Footer() {
                 <p>{settings.hoursSaturday}</p>
               </div>
               <a
-                href="/contato"
+                href={resolveHref('/contato')}
                 onClick={(e) => handleLink(e, '/contato')}
                 className="inline-block pt-1 text-xs font-semibold text-amber-400 hover:underline"
               >

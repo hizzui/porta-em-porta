@@ -5,7 +5,7 @@ import { useRouter } from '../context/RouterContext';
 import { useStore } from '../context/StoreContext';
 
 export function ProductPage({ slug }: { slug: string }) {
-  const { navigate } = useRouter();
+  const { navigate, resolveHref } = useRouter();
   const { products, activeProducts } = useStore();
   const product = products.find((p) => p.slug === slug);
 
@@ -40,7 +40,7 @@ export function ProductPage({ slug }: { slug: string }) {
             className="flex items-center gap-1.5 text-xs text-neutral-500"
           >
             <a
-              href="/"
+              href={resolveHref('/')}
               onClick={(e) => {
                 e.preventDefault();
                 navigate('/');
@@ -51,7 +51,7 @@ export function ProductPage({ slug }: { slug: string }) {
             </a>
             <ChevronRight className="h-3.5 w-3.5 shrink-0" />
             <a
-              href="/catalogo"
+              href={resolveHref('/catalogo')}
               onClick={(e) => {
                 e.preventDefault();
                 navigate('/catalogo');

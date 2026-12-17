@@ -8,6 +8,7 @@ export interface RouteState {
 
 interface RouterContextValue extends RouteState {
   navigate: (to: string) => void;
+  resolveHref: (to: string) => string;
   getSearchParam: (key: string) => string | null;
 }
 
@@ -81,6 +82,12 @@ export function RouterProvider({ children }: { children: React.ReactNode }) {
     }
   }, []);
 
+  const resolveHref = useCallback((to: string) => {
+    const url = new URL(to, window.location.origin);
+    const appPathname = stripBase(url.pathname);
+    return `${withBase(appPathname)}${url.search}${url.hash}`;
+  }, []);
+
   const getSearchParam = useCallback(
     (key: string) => {
       return new URLSearchParams(route.search).get(key);
@@ -89,7 +96,7 @@ export function RouterProvider({ children }: { children: React.ReactNode }) {
   );
 
   return (
-    <RouterContext.Provider value={{ ...route, navigate, getSearchParam }}>
+    <RouterContext.Provider value={{ ...route, navigate, resolveHref, getSearchParam }}>
       {children}
     </RouterContext.Provider>
   );

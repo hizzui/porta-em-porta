@@ -1,6 +1,0 @@
-{
-  "name": "PortaArq — Portas Arquitetônicas, Kits e Ferragens",
-  "description": "E-commerce especializado em kits porta pronta configuráveis sob medida e peças avulsas: folhas, batentes reguláveis, fechaduras rolete e ferragens em aço inox.",
-  "requestFramePermissions": [],
-  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
-}

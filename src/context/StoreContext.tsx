@@ -418,6 +418,7 @@ interface StoreContextValue {
   promotions: PromoCampaign[];
   settings: StoreSettings;
   isAuthenticated: boolean;
+  isDemoMode: boolean;
   authLoading: boolean;
   tourDismissed: boolean;
   login: (
@@ -504,6 +505,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
   const [settings, setSettings] = useState<StoreSettings>(() => buildInitialSettings());
 
   const [isAuthenticated, setIsAuthenticated] = useState<boolean>(false);
+  const [isDemoMode, setIsDemoMode] = useState<boolean>(false);
   const [authLoading, setAuthLoading] = useState<boolean>(true);
 
   const [tourDismissed, setTourDismissed] = useState<boolean>(() => {
@@ -640,6 +642,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
         };
       }
 
+      setIsDemoMode(false);
       setIsAuthenticated(true);
       if (!tourDismissed) {
         setShowTourModal(true);
@@ -651,26 +654,28 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
   );
 
   const demoLogin = useCallback(async () => {
-    const res = await login('admin@portaemporta.com.br', 'porta123', true);
-    if (!res.ok) {
-      setIsAuthenticated(true);
-      if (!tourDismissed) {
-        setShowTourModal(true);
-      }
-    }
-  }, [login, tourDismissed]);
-
-  const logout = useCallback(async () => {
-    await supabase.auth.signOut();
-    setIsAuthenticated(false);
+    setIsDemoMode(true);
+    setIsAuthenticated(true);
     setShowTourModal(false);
   }, []);
+
+  const logout = useCallback(async () => {
+    if (!isDemoMode) {
+      await supabase.auth.signOut();
+    }
+    setIsDemoMode(false);
+    setIsAuthenticated(false);
+    setShowTourModal(false);
+  }, [isDemoMode]);
 
   const updateAdminCredentials = useCallback(
     async (
       newEmail: string,
       newPassword?: string
     ): Promise<{ ok: boolean; error?: string }> => {
+      if (isDemoMode) {
+        return { ok: false, error: 'Alteração de credenciais indisponível no Modo Demo.' };
+      }
       const updates: { email?: string; password?: string } = {};
       const cleanEmail = newEmail.trim().toLowerCase();
       if (cleanEmail && cleanEmail !== settings.adminEmail.toLowerCase()) {
@@ -1144,6 +1149,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
         promotions,
         settings,
         isAuthenticated,
+        isDemoMode,
         authLoading,
         tourDismissed,
         login,
